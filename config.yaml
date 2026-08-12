@@ -1,21 +1,20 @@
 data:
-  file_path: "data/raw/USDJPY.csv" 
-  
-fx_params:
-  pip_cost: 0.5          # 0.5 pips round-turn (spread + commission)
-  point: 0.01            # USDJPY pip size (0.01)
-  annual_carry: 0.02     # 2% annualized USD/JPY interest rate differential proxy
+  file_path: data/&LEU_CCB.csv
 
 oos_settings:
   oos_months: 60
 
 optimization:
-  lookback_grid: [10, 20, 50, 100, 150, 200]
+  lookback_grid: [20, 40, 60, 80, 100, 120, 140, 160]
+
+futures_params:
+  commission_per_round_turn: 2.04    # $ round-turn (exchange + FCM)
+  slippage_ticks: 1.0                 # 1 tick of slippage per side
+  tick_size: 0.005                    # 0.5 basis points (half of 0.01)
+  tick_value: 12.50                   # €12.50 per tick
+  annual_roll_yield: 0.0              # Zero roll yield for STIRs
 
 permutation:
   in_sample_runs: 1000
   walk_forward_runs: 1000
   seed: 11
-
-visualization:
-  theme: "light"
